@@ -97,14 +97,13 @@ void printNames()
 // Leert das Archiv
 void clearArchive()
 {
-    node_t *next = head;
-    do {
-        if(next->prev) {
-            free(next->prev->name);
-            free(next->prev);
-        }
-        next = next->next;
-    } while(next);
+    node_t *cur = head;
+    while(cur) {
+        free(cur->name);
+        node_t* next = cur->next;
+        free(cur);
+        cur = next;
+    }
 
     head = 0;
 }
